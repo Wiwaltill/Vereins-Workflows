@@ -1,36 +1,58 @@
-# VereinsCockpit
+# vereinswerk – UI-Vergleich
 
-Interaktiver UI-Prototyp für das Organisationsteam eines Musikvereins. Ohne Build-Schritt und ohne npm-Abhängigkeiten.
+Interaktiver Prototyp für das Organisationsteam eines Musikvereins. Drei tatsächlich eingebundene CSS-Frameworks mit unterschiedlichen Seitenstrukturen und Bedienkonzepten, keine Farbvarianten desselben Layouts.
 
-## Lokal starten
+| Variante | Framework | Gestaltung und Arbeitsweise |
+| --- | --- | --- |
+| Verwaltung | Bootstrap 5.3.8 | Seitennavigation, Kennzahlen, Veranstaltungstabelle, kompakte Aufgabenlisten |
+| Aufgabenboard | Bulma 1.0.4 | Horizontale Navigation, Veranstaltungsauswahl, Aufgabenkarten in fünf Bereichsspalten |
+| Planungsbuch | Pico CSS 2.1.1 | Typografische Dokumentansicht, chronologische Termine, aufklappbare nächste Schritte und Randnotizen |
 
-Voraussetzung: Node.js 20 oder neuer.
+Die Bibliotheken liegen versioniert unter `vendor/`; jeweils nur die gewählte CSS-Datei wird eingebunden. Frameworkeigene Komponenten und Klassen werden in der jeweiligen Variante verwendet. Es gibt keine CDN-Laufzeitabhängigkeit, keine externen Schriftarten und keinen Build-Schritt. Alle drei Bibliotheken stehen unter der MIT-Lizenz, siehe Lizenzdateien im gleichen Verzeichnis.
+
+## Starten
+
+Voraussetzung: Node.js 20 oder neuer. Keine Installation erforderlich.
 
 ```sh
-npm run dev
+node server.mjs
 ```
 
-Alternativ ohne npm: `node server.mjs`.
+Alternativ: `npm run dev`, sofern npm installiert ist.
 
-Anschließend http://localhost:5173 öffnen. Mit `PORT=8080 npm run dev` lässt sich ein anderer Port verwenden.
+- Verwaltung: http://localhost:5173/?ui=bootstrap
+- Aufgabenboard: http://localhost:5173/?ui=bulma
+- Planungsbuch: http://localhost:5173/?ui=pico
 
-## Ausprobieren
+Oben lässt sich das Framework wechseln. Die aktive Ansicht und Veranstaltung bleiben beim Wechsel erhalten. Mit `PORT=8080 node server.mjs` lässt sich ein anderer Port verwenden.
 
-- Drei Looks im Design-Studio vergleichen: **Studio** (Violett), **Vereinshaus** (Grün mit Serifenschrift) und **Backstage** (Dunkel).
-- Sommerfest und Jahreskonzert mit jeweils neun realistischen Aufgaben öffnen.
-- Aufgaben abhaken, Zuständigkeiten ändern, nach Person, Status oder Titel filtern.
+## Funktionen
+
+- Sommerfest und Jahreskonzert mit jeweils neun realistischen Aufgaben und vier beispielhaften Verantwortlichen.
+- Aufgaben abhaken und Zuständigkeiten ändern – in Bulma direkt auf den Boardkarten.
 - Veranstaltungsdatum ändern: Fristen folgen automatisch dem neuen Termin.
-- Aus Vorlagen neue Veranstaltungen anlegen; sie starten mit offenen Aufgaben.
+- Aufgaben nach Titel, Verantwortlichen und Status filtern.
+- Aus Vorlagen weitere Veranstaltungen mit zunächst offenen Aufgaben anlegen.
 - Eigene Aufgaben ergänzen und Erfahrungen für das nächste Jahr notieren.
-- Mobile und Desktop-Ansichten verwenden.
+- Responsive Darstellung; die Tabelle bzw. das Board ist auf kleinen Geräten horizontal scrollbar.
 
-Die Demo zeigt Anna als beispielhafte Nutzerin; es gibt noch keine Anmeldung. Alle Änderungen und der gewählte Look werden ausschließlich im Local Storage des jeweiligen Browsers gespeichert. Kein gemeinsamer Datenbestand, keine Server-Datenbank und keine Synchronisierung zwischen Geräten. Browserdaten löschen setzt die Demo zurück. Die dargestellten Termine sind Beispieldaten für 2027. Schriftarten werden optional von Google Fonts geladen; bei fehlender Verbindung greifen Systemschriften.
+Alle Varianten teilen den Local-Storage-Schlüssel `vereinscockpit-v1`. Vorhandene Daten des ersten Prototyps bleiben erhalten. Die Demo zeigt Anna als beispielhafte Nutzerin; es gibt noch keine Anmeldung. Alle Änderungen werden ausschließlich im jeweiligen Browser gespeichert. Es gibt noch keinen gemeinsamen Datenbestand und keine Synchronisierung zwischen Geräten. Browserdaten löschen setzt die Demo zurück. Die dargestellten Termine sind Beispieldaten für 2027.
 
-## Prüfen
+## Prüfung
 
 ```sh
-npm run check
-npm test
+node --check src/app.js
+node --check src/data.js
+node --check server.mjs
+node --test
 ```
+
+Alternativ: `npm run check` und `npm test`.
 
 Für eine produktive Team-Version folgen Anmeldung, Rollen, gemeinsame Datenbank, Benachrichtigungen und Backups. Der lokale Entwicklungsserver ist ausschließlich an `127.0.0.1` gebunden.
+
+## Framework-Dokumentation
+
+- [Bootstrap](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+- [Bulma](https://bulma.io/documentation/start/installation/)
+- [Pico CSS](https://picocss.com/docs)
