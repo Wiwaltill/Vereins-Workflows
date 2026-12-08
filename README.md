@@ -1,14 +1,15 @@
 # vereinswerk – UI-Vergleich
 
-Interaktiver Prototyp für das Organisationsteam eines Musikvereins. Drei tatsächlich eingebundene CSS-Frameworks mit unterschiedlichen Seitenstrukturen und Bedienkonzepten, keine Farbvarianten desselben Layouts.
+Interaktiver Prototyp für das Organisationsteam eines Musikvereins. Vier tatsächlich eingebundene CSS-Frameworks mit unterschiedlichen Seitenstrukturen und Bedienkonzepten, keine Farbvarianten desselben Layouts.
 
 | Variante | Framework | Gestaltung und Arbeitsweise |
 | --- | --- | --- |
+| Flow | Framework7 9.0.2 (iOS-CSS) | Fließende Desktop-Oberfläche, Icon-Navigation, gruppierte Listen, dezente Transparenz und Hell-/Dunkel-Umschaltung |
 | Verwaltung | Bootstrap 5.3.8 | Seitennavigation, Kennzahlen, Veranstaltungstabelle, kompakte Aufgabenlisten |
 | Aufgabenboard | Bulma 1.0.4 | Horizontale Navigation, Veranstaltungsauswahl, Aufgabenkarten in fünf Bereichsspalten |
 | Planungsbuch | Pico CSS 2.1.1 | Typografische Dokumentansicht, chronologische Termine, aufklappbare nächste Schritte und Randnotizen |
 
-Die Bibliotheken liegen versioniert unter `vendor/`; jeweils nur die gewählte CSS-Datei wird eingebunden. Frameworkeigene Komponenten und Klassen werden in der jeweiligen Variante verwendet. Es gibt keine CDN-Laufzeitabhängigkeit, keine externen Schriftarten und keinen Build-Schritt. Alle drei Bibliotheken stehen unter der MIT-Lizenz, siehe Lizenzdateien im gleichen Verzeichnis.
+Die Bibliotheken liegen versioniert unter `vendor/`; jeweils nur die gewählte CSS-Datei wird eingebunden. Frameworkeigene Komponenten und Klassen werden in der jeweiligen Variante verwendet. Es gibt keine CDN-Laufzeitabhängigkeit, keine externen Schriftarten und keinen Build-Schritt. Alle vier Bibliotheken stehen unter der MIT-Lizenz, siehe Lizenzdateien im gleichen Verzeichnis.
 
 ## Starten
 
@@ -20,6 +21,7 @@ node server.mjs
 
 Alternativ: `npm run dev`, sofern npm installiert ist.
 
+- Flow: http://localhost:5173/?ui=flow
 - Verwaltung: http://localhost:5173/?ui=bootstrap
 - Aufgabenboard: http://localhost:5173/?ui=bulma
 - Planungsbuch: http://localhost:5173/?ui=pico
@@ -42,6 +44,7 @@ Alle Varianten teilen den Local-Storage-Schlüssel `vereinscockpit-v1`. Vorhande
 
 ```sh
 node --check src/app.js
+node --check src/flow.js
 node --check src/data.js
 node --check server.mjs
 node --test
@@ -53,6 +56,9 @@ Für eine produktive Team-Version folgen Anmeldung, Rollen, gemeinsame Datenbank
 
 ## Framework-Dokumentation
 
+- [Framework7](https://framework7.io/docs/)
 - [Bootstrap](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
 - [Bulma](https://bulma.io/documentation/start/installation/)
 - [Pico CSS](https://picocss.com/docs)
+
+Die Flow-Variante verwendet die iOS-CSS-Komponenten von Framework7 ohne dessen JavaScript-Router. Der gemeinsame Anwendungszustand, die Navigation und die Formulare werden weiterhin vom eigenen JavaScript verwaltet. Der gewählte Hell-/Dunkelmodus wird lokal gespeichert. Die Oberfläche verwendet eigene Gestaltungselemente.
