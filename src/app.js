@@ -79,7 +79,7 @@ function meter(event) {
   if (is('bootstrap')) return `<div class="progress" role="progressbar" aria-label="Fortschritt ${esc(event.title)}" aria-valuenow="${progress(event)}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width:${progress(event)}%"></div></div>`;
   return `<progress ${is('bulma') ? 'class="progress is-success is-small"' : ''} value="${progress(event)}" max="100" aria-label="Fortschritt ${esc(event.title)}">${progress(event)}%</progress>`;
 }
-function overview() { if (is('flow')) return flow.overview(); return is('bootstrap') ? adminOverview() : is('bulma') ? boardOverview() : notebookOverview(); }
+function overview() { if (is('flow')) return flow.overview(controls()); return is('bootstrap') ? adminOverview() : is('bulma') ? boardOverview() : notebookOverview(); }
 function adminOverview() {
   const all=state.events.flatMap(e=>e.tasks), open=all.filter(t=>!t.done).length;
   return `${heading('Planungsübersicht', 'Termine, Zuständigkeiten und der aktuelle Stand eurer Veranstaltungen.')}<div class="admin-metrics"><div><span>Veranstaltungen</span><strong>${state.events.length}</strong><small>in Planung</small></div><div><span>Offene Aufgaben</span><strong>${open}</strong><small>im gesamten Team</small></div><div><span>Abgeschlossen</span><strong>${all.length-open}<em> / ${all.length}</em></strong><small>Aufgaben erledigt</small></div><div><span>Organisationsteam</span><strong>4</strong><small>Verantwortliche</small></div></div><section class="card admin-section"><div class="card-header"><h2 class="h6 mb-0">Veranstaltungen</h2><span class="badge text-bg-light border">${state.events.length} Einträge</span></div>${eventTable()}</section><div class="admin-bottom"><section class="card"><div class="card-header"><h2 class="h6 mb-0">Nächste offene Aufgaben</h2><button class="btn btn-sm btn-link" data-view="tasks">Alle Aufgaben</button></div><div class="list-group list-group-flush">${upcoming(5).map(({e,t})=>`<div class="list-group-item upcoming-row"><input class="form-check-input" type="checkbox" data-task="${esc(t.id)}" data-event="${esc(e.id)}" aria-label="${esc(t.title)} erledigt"><div><strong>${esc(t.title)}</strong><small>${esc(e.title)} · ${esc(t.person)}</small></div><time datetime="${dueDate(e.date,t.offset)}">${fmt(dueDate(e.date,t.offset))}</time></div>`).join('')}</div></section><section class="card template-shortcut"><div class="card-body"><p class="section-label">Wiederkehrende Abläufe</p><h2 class="h5">Nicht jedes Jahr bei null anfangen.</h2><p class="text-secondary">Sommerfest und Jahreskonzert sind als Vorlagen hinterlegt. Termine und Aufgabenfristen werden beim Anlegen berechnet.</p>${button('Vorlagen öffnen','data-view="templates"',true)}</div></section></div>`;
@@ -169,6 +169,7 @@ function bindTaskEvents() {
 }
 function resetFilters() { filter='Alle';query='';person='Alle'; }
 function bind() {
+ if(is('flow'))flow.bind();
  const appearance=root.querySelector('[data-appearance]');if(appearance)appearance.onclick=()=>{state.flowDark=!state.flowDark;save();render();};
  root.querySelectorAll('[data-view]').forEach(el=>el.onclick=e=>{e.preventDefault();view=el.dataset.view;resetFilters();render();});
  root.querySelectorAll('[data-open]').forEach(el=>el.onclick=e=>{e.preventDefault();selected=el.dataset.open;view='detail';resetFilters();render();window.scrollTo(0,0);});
@@ -177,7 +178,7 @@ function bind() {
  root.querySelectorAll('[data-template]').forEach(el=>el.onclick=()=>createDialog(el.dataset.template));
  root.querySelectorAll('[data-add-category]').forEach(el=>el.onclick=()=>addTask(el.dataset.addCategory));
  root.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{filter=el.dataset.filter;render();});
- const updateList=()=>{root.querySelector('#task-list').innerHTML=taskList(view==='detail'?current():undefined);bindTaskEvents();};
+ const updateList=()=>{root.querySelector('#task-list').innerHTML=taskList(view==='detail'?current():undefined);if(is('flow'))bind();else bindTaskEvents();};
  const search=root.querySelector('#search');if(search)search.oninput=()=>{query=search.value;updateList();};
  const pf=root.querySelector('#person-filter');if(pf)pf.onchange=()=>{person=pf.value;updateList();};
  bindTaskEvents();
@@ -185,5 +186,5 @@ function bind() {
  const notes=root.querySelector('#notes');if(notes)notes.oninput=()=>{current().notes=notes.value;save();};
  const add=root.querySelector('#add-task');if(add)add.onclick=()=>addTask();
 }
-const flow = createFlowUI({ state, current, get view() { return view; }, esc, fmt, button, visible });
+const flow = createFlowUI({ state, current, get view() { return view; }, esc, fmt, button, visible, rebind: bind });
 render();

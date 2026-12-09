@@ -4,7 +4,7 @@ Interaktiver Prototyp für das Organisationsteam eines Musikvereins. Vier tatsä
 
 | Variante | Framework | Gestaltung und Arbeitsweise |
 | --- | --- | --- |
-| Flow | Framework7 9.0.2 (iOS-CSS) | Fließende Desktop-Oberfläche, Icon-Navigation, gruppierte Listen, dezente Transparenz und Hell-/Dunkel-Umschaltung |
+| Flow | Framework7 9.0.2 (iOS-CSS) | Kompakte Listenoberfläche mit schmale Icon-Leiste, sortierbare Tabellen, direkte Filter und Hell-/Dunkel-Umschaltung |
 | Verwaltung | Bootstrap 5.3.8 | Seitennavigation, Kennzahlen, Veranstaltungstabelle, kompakte Aufgabenlisten |
 | Aufgabenboard | Bulma 1.0.4 | Horizontale Navigation, Veranstaltungsauswahl, Aufgabenkarten in fünf Bereichsspalten |
 | Planungsbuch | Pico CSS 2.1.1 | Typografische Dokumentansicht, chronologische Termine, aufklappbare nächste Schritte und Randnotizen |
@@ -62,3 +62,8 @@ Für eine produktive Team-Version folgen Anmeldung, Rollen, gemeinsame Datenbank
 - [Pico CSS](https://picocss.com/docs)
 
 Die Flow-Variante verwendet die iOS-CSS-Komponenten von Framework7 ohne dessen JavaScript-Router. Der gemeinsame Anwendungszustand, die Navigation und die Formulare werden weiterhin vom eigenen JavaScript verwaltet. Der gewählte Hell-/Dunkelmodus wird lokal gespeichert. Die Oberfläche verwendet eigene Gestaltungselemente.
+
+
+## Flow: Listenoberfläche
+
+Veranstaltungen und Aufgaben werden als sortierbare Tabellen mit direkten Filtern dargestellt. Zuständigkeiten lassen sich in der Zeile bearbeiten. Veranstaltungsdetails und Notizen erscheinen neben der Aufgabenliste, auf schmaleren Bildschirmen darunter. Breite Tabellen bleiben horizontal scrollbar.
