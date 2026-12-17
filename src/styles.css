@@ -148,3 +148,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .dialog-actions { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none!important; scroll-behavior: auto!important; } }
+
+/* Team access and shared server state */
+.auth-shell { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 32px 18px; }
+.auth-card { width: 100%; max-width: 460px; }
+.auth-card .card-body { padding: 32px; }
+.auth-card p { line-height: 1.7; font-size: 14px; }
+.auth-footnote { color: #69727a; font-size: 12px; }
+.account-actions { display: flex; gap: 12px; align-items: center; }
+#sync-status { color: #69727a; font-size: 12px; }
+.empty-events { padding: 30px 24px; }
+.empty-events p { color: #69727a; font-size: 14px; line-height: 1.8; }
+.empty-events .btn { margin: 5px 5px 5px 0; }
+.invite-form { display: flex; gap: 12px; max-width: 650px; }
+.invite-form input { min-width: 0; }
+.invite-form button { white-space: nowrap; }
+.password-form { max-width: 430px; margin-bottom: 15px; }
+#invite-result { max-width: 800px; }
+#invite-result label { display: block; font-size: 14px; margin-bottom: 7px; }
+#invite-result small { display: block; color: #69727a; margin-top: 8px; }
+@media (max-width: 900px) { .admin-top { height: auto; min-height: 60px; padding-top: 12px; padding-bottom: 12px; gap: 15px; flex-wrap: wrap; } }
+@media (max-width: 600px) { .account-actions { gap: 8px; flex-wrap: wrap; }.invite-form { flex-wrap: wrap; }.auth-card .card-body { padding: 25px; }.admin-sidebar .nav { flex-wrap: wrap!important; }.admin-top > span { display: none; } }
