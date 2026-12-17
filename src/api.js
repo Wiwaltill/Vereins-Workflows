@@ -4,7 +4,9 @@ export async function api(path,method='GET',body) {
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),15000);
   try {
-    const response=await fetch(path,{method,signal:controller.signal,credentials:'same-origin',headers:method==='GET'?{}:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:body===undefined?undefined:JSON.stringify(body)});
+    const endpoint=new URL('api.php',document.baseURI);
+    endpoint.searchParams.set('route',path);
+    const response=await fetch(endpoint,{method,signal:controller.signal,credentials:'same-origin',headers:method==='GET'?{}:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:body===undefined?undefined:JSON.stringify(body)});
     const result=await response.json();
     if(!response.ok){const error=new Error(result.error||'Die Anfrage ist fehlgeschlagen.');error.status=response.status;throw error;}
     return result;

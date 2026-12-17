@@ -1,0 +1,9 @@
+DirectoryIndex index.php
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule (^|/)\. - [F,L]
+</IfModule>
+<FilesMatch "^(?:\.|.*\.(?:sqlite|sql|log|bak|ini|env|zip|json|ya?ml|mjs))$">
+    Require all denied
+</FilesMatch>

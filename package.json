@@ -1,16 +1,1 @@
-{
-  "name": "vereins-cockpit",
-  "version": "0.2.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "node server.mjs",
-    "start": "node server.mjs",
-    "test": "node --test",
-    "check": "node --check server.mjs && node --check lib/security.mjs && node --check lib/store.mjs && node --check src/app.js && node --check src/api.js && node --check src/data.js",
-    "backup": "node scripts/backup.mjs"
-  },
-  "engines": {
-    "node": ">=24.0.0"
-  }
-}
+{"name":"vereinswerk","version":"0.3.0","private":true,"type":"module","scripts":{"test":"node --test","package":"python3 tools/package.py"}}

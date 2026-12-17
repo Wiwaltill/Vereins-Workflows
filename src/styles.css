@@ -169,3 +169,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 #invite-result small { display: block; color: #69727a; margin-top: 8px; }
 @media (max-width: 900px) { .admin-top { height: auto; min-height: 60px; padding-top: 12px; padding-bottom: 12px; gap: 15px; flex-wrap: wrap; } }
 @media (max-width: 600px) { .account-actions { gap: 8px; flex-wrap: wrap; }.invite-form { flex-wrap: wrap; }.auth-card .card-body { padding: 25px; }.admin-sidebar .nav { flex-wrap: wrap!important; }.admin-top > span { display: none; } }
+
+.installer-shell { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 45px 18px; }
+.installer-card { max-width: 680px; width: 100%; }
+.installer-card .card-body { padding: 32px; }
+.installer-card p { color: #69727a; font-size: 14px; line-height: 1.8; margin: 15px 0 20px; }
+.installer-card th { font-size: 14px; font-weight: 500; vertical-align: middle; }
+.installer-card td { font-size: 13px; }
+.installer-steps { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 20px 0; margin: 22px 0; border-top: 1px solid #e3e7ec; border-bottom: 1px solid #e3e7ec; list-style: none; font-size: 13px; color: #69727a; }
+.installer-steps [aria-current] { color: #184db5; font-weight: 600; }
+.installer-card summary { font-size: 14px; cursor: pointer; }
+@media (max-width: 600px) { .installer-shell { padding: 20px 12px; }.installer-card .card-body { padding: 24px; }.installer-steps { gap: 10px 17px; font-size: 12px; } }

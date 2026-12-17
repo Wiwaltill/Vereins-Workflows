@@ -1,8 +1,9 @@
-.data/
-.env
-.env.*
-!.env.example
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
 node_modules/
+dist/
+storage/*
+!storage/.htaccess
+!storage/index.php
+.env
+*.sqlite*
+.data/
+.env.*
